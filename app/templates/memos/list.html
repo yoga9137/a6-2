@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}메모 목록{% endblock %}
+{% block content %}
+<h1>메모 목록</h1>
+<form class="search" action="/memos" method="get">
+  <label for="q">제목 검색</label>
+  <input id="q" name="q" type="search" value="{{ q }}">
+  <button class="plain">검색</button>
+</form>
+{% if memos %}
+<ul class="list">
+  {% for memo in memos %}
+  <li><a href="/memos/{{ memo.id }}">{{ memo.title }}</a><time>{{ memo.created_at.strftime("%Y-%m-%d %H:%M") }}</time></li>
+  {% endfor %}
+</ul>
+{% elif q %}
+<p>'{{ q }}'이(가) 들어간 메모가 없습니다. <a href="/memos">전체 보기</a></p>
+{% else %}
+<p>아직 메모가 없습니다.</p>
+{% endif %}
+<p class="actions"><a class="button" href="/memos/new">새 메모 작성</a></p>
+{% endblock %}
